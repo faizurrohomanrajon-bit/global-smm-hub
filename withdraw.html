@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -27,6 +26,8 @@ button{width:100%;padding:14px;border:0;border-radius:9px;background:#4ade80;col
 button:disabled{opacity:.5;cursor:not-allowed}
 .note{font-size:12px;color:#94a3b8;line-height:1.7;margin-top:12px}
 .minimum{font-size:13px;color:#4ade80;margin-top:9px}
+.calculation{margin-top:14px;padding:13px;background:#081527;border:1px solid #29415b;border-radius:10px;font-size:13px;line-height:1.9;color:#cbd5e1}
+.calculation b{color:#4ade80}
 .item{padding:13px 0;border-bottom:1px solid #293c54;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
 .status{font-size:12px;color:#94a3b8;margin-top:12px;line-height:1.6;overflow-wrap:anywhere}
 .pending{color:#fbbf24}
@@ -66,12 +67,18 @@ nav a.active{color:#4ade80}
   <option value="USDT BEP20">USDT BEP20</option>
  </select>
 
- <label>Withdrawal Amount (USD)</label>
- <input id="amount" type="number" min="1" max="1000000"
+ <label>আপনি হাতে কত USD পেতে চান?</label>
+ <input id="amount" type="number" min="0.50" max="1000000"
  step="0.01" inputmode="decimal"
- placeholder="সর্বনিম্ন 1.00 USD">
+ placeholder="সর্বনিম্ন 0.50 USD">
 
- <p class="minimum">সর্বনিম্ন Withdrawal: $1.00</p>
+ <p class="minimum">সর্বনিম্ন হাতে পাবেন: $0.50</p>
+
+ <div class="calculation">
+  আপনি পাবেন: <b id="receivePreview">$0.50</b><br>
+  ২০% ফি: <b id="feePreview">$0.13</b><br>
+  Wallet থেকে কাটবে: <b id="debitPreview">$0.63</b>
+ </div>
 
  <label id="addressLabel">bKash Number</label>
  <input id="address" type="text" maxlength="200"
@@ -117,7 +124,9 @@ let walletBalance=0;
 let submitting=false;
 
 const el=id=>document.getElementById(id);
-const MIN_WITHDRAWAL=1.00;
+
+const MIN_NET_WITHDRAWAL=0.50;
+const FEE_RATE=0.20;
 
 function money(value){
  const number=Number(value||0);
@@ -139,20 +148,52 @@ function showMessage(text,color="#fbbf24"){
  el("message").style.color=color;
 }
 
+function calculateAmounts(netAmount){
+ const net=Number(netAmount)||0;
+ const gross=Number((net/(1-FEE_RATE)).toFixed(3));
+ const fee=Number((gross-net).toFixed(3));
+
+ return {net,gross,fee};
+}
+
+function updatePreview(){
+
+ const amount=Number(el("amount").value);
+
+ if(!Number.isFinite(amount)||amount<=0){
+  el("receivePreview").textContent=money(0);
+  el("feePreview").textContent=money(0);
+  el("debitPreview").textContent=money(0);
+  return;
+ }
+
+ const values=calculateAmounts(amount);
+
+ el("receivePreview").textContent=money(values.net);
+ el("feePreview").textContent="$"+values.fee.toFixed(3);
+ el("debitPreview").textContent="$"+values.gross.toFixed(3);
+}
+
 function updateFields(){
 
  const method=el("method").value;
 
  if(method==="USDT BEP20"){
+
   el("addressLabel").textContent="USDT BEP20 Wallet Address";
   el("address").placeholder="আপনার BEP20 Address";
+
   el("networkNote").textContent=
    "শুধুমাত্র BNB Smart Chain (BEP20) Network।";
+
  }else{
+
   el("addressLabel").textContent=method+" Number";
   el("address").placeholder="আপনার "+method+" Number";
+
   el("networkNote").textContent=
    "আপনার নিজের "+method+" অ্যাকাউন্টের তথ্য দিন।";
+
  }
 
  el("address").value="";
@@ -176,6 +217,7 @@ async function loadWallet(){
  walletBalance=Number(data.balance||0);
 
  el("balance").textContent=money(walletBalance);
+
  el("pending").textContent=
   "Pending: "+money(data.pending_balance);
 }
@@ -192,8 +234,10 @@ async function loadHistory(){
  if(error)throw error;
 
  if(!data||data.length===0){
+
   el("history").textContent=
    "এখনো কোনো Withdrawal Request নেই।";
+
   return;
  }
 
@@ -213,7 +257,7 @@ async function loadHistory(){
 
   return `
    <div class="item">
-    <b>${money(item.amount)}</b><br>
+    <b>আপনি পাবেন: ${money(item.amount)}</b><br>
     Method: ${escapeHtml(item.method)}<br>
     Status:
     <span class="${statusClass}">
@@ -261,7 +305,8 @@ async function submitWithdrawal(){
  if(submitting)return;
 
  const btn=el("submitBtn");
- const amount=Number(el("amount").value);
+
+ const netAmount=Number(el("amount").value);
  const method=el("method").value;
  const address=el("address").value.trim();
 
@@ -272,48 +317,67 @@ async function submitWithdrawal(){
   return;
  }
 
- if(!Number.isFinite(amount)||amount<MIN_WITHDRAWAL){
+ if(!Number.isFinite(netAmount)||netAmount<MIN_NET_WITHDRAWAL){
+
   showMessage(
-   "সর্বনিম্ন Withdrawal Amount হলো $1.00।",
+   "সর্বনিম্ন হাতে পাওয়ার Amount হলো $0.50।",
    "#f87171"
   );
+
   return;
  }
 
- if(Math.abs(amount*100-Math.round(amount*100))>0.000001){
+ if(Math.abs(netAmount*100-Math.round(netAmount*100))>0.000001){
+
   showMessage(
    "সর্বোচ্চ দুই দশমিক পর্যন্ত Amount দিন।",
    "#f87171"
   );
+
   return;
  }
 
- if(amount>walletBalance){
+ const amounts=calculateAmounts(netAmount);
+
+ if(amounts.gross>walletBalance+0.000001){
+
   showMessage(
-   "আপনার Available Balance যথেষ্ট নয়।",
+   "ফি-সহ মোট $"+amounts.gross.toFixed(3)+
+   " দরকার। আপনার Available Balance যথেষ্ট নয়।",
    "#f87171"
   );
+
   return;
  }
 
  if(!address||address.length<5||address.length>200){
+
   showMessage(
    "সঠিক Payment Address বা Number লিখুন।",
    "#f87171"
   );
+
   return;
  }
 
  if(!["bKash","Nagad","USDT BEP20"].includes(method)){
-  showMessage("সঠিক Payment Method নির্বাচন করুন।","#f87171");
+
+  showMessage(
+   "সঠিক Payment Method নির্বাচন করুন।",
+   "#f87171"
+  );
+
   return;
  }
 
  if(!confirm(
-  "আপনার Withdrawal Request জমা দিতে চান?\n"+
-  "Amount: "+money(amount)+"\n"+
+  "Withdrawal Request জমা দিতে চান?\n"+
+  "আপনি পাবেন: "+money(amounts.net)+"\n"+
+  "২০% ফি: $"+amounts.fee.toFixed(3)+"\n"+
+  "Wallet থেকে কাটবে: $"+amounts.gross.toFixed(3)+"\n"+
   "Method: "+method
  )){
+
   return;
  }
 
@@ -323,14 +387,12 @@ async function submitWithdrawal(){
 
  showMessage("Request জমা হচ্ছে...");
 
- let requestCreated=false;
-
  try{
 
   const {data,error}=await db.rpc(
-   "create_withdrawal_request",
+   "request_worker_withdrawal_v2",
    {
-    p_amount:amount,
+    p_amount_usd:amounts.gross,
     p_method:method,
     p_payout_address:address
    }
@@ -338,28 +400,26 @@ async function submitWithdrawal(){
 
   if(error)throw error;
 
-  requestCreated=true;
-
   el("amount").value="";
   el("address").value="";
 
+  updatePreview();
+
   showMessage(
-   "✓ Withdrawal Request সফলভাবে জমা হয়েছে। Admin যাচাই করবেন।",
+   "✓ Request জমা হয়েছে। Admin যাচাই করবেন।",
    "#4ade80"
   );
 
-  // Request সফল হওয়ার পর Refresh ব্যর্থ হলেও
-  // Request-কে ব্যর্থ বলা হবে না।
   try{
    await loadWallet();
-  }catch(refreshError){
-   console.error("Wallet refresh:",refreshError);
+  }catch(e){
+   console.error("Wallet refresh:",e);
   }
 
   try{
    await loadHistory();
-  }catch(refreshError){
-   console.error("History refresh:",refreshError);
+  }catch(e){
+   console.error("History refresh:",e);
    el("history").textContent=
     "Request জমা হয়েছে। History পরে আবার দেখুন।";
   }
@@ -369,10 +429,8 @@ async function submitWithdrawal(){
   console.error(error);
 
   showMessage(
-   requestCreated
-    ?"Request জমা হয়েছে। তবে পেজ রিফ্রেশে সমস্যা হয়েছে।"
-    :"Request ব্যর্থ: "+(error.message||"আবার চেষ্টা করুন।"),
-   requestCreated?"#4ade80":"#f87171"
+   "Request ব্যর্থ: "+(error.message||"আবার চেষ্টা করুন।"),
+   "#f87171"
   );
 
  }finally{
@@ -386,13 +444,14 @@ async function submitWithdrawal(){
 }
 
 el("method").addEventListener("change",updateFields);
+el("amount").addEventListener("input",updatePreview);
 el("submitBtn").addEventListener("click",submitWithdrawal);
 
 updateFields();
+updatePreview();
 loadPage();
 
 </script>
 
 </body>
-  </html>
- 
+ </html>
