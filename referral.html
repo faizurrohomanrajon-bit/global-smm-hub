@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -21,8 +20,11 @@ main{max-width:650px;margin:auto;padding:16px}
 .value{font-size:25px;font-weight:bold;color:#ff9b35;margin-top:9px}
 input{width:100%;padding:13px;border-radius:9px;border:1px solid #393c48;background:#0c0e15;color:white;margin:12px 0}
 button{background:#ff982e;color:#111;border:0;border-radius:9px;padding:12px 17px;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.6}
-.note{color:#aaa;font-size:12px;line-height:1.6;margin-top:12px;overflow-wrap:anywhere}
+.note{color:#aaa;font-size:12px;line-height:1.7;margin-top:12px;overflow-wrap:anywhere}
+.rule{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #292b35;font-size:14px}
+.rule:last-child{border-bottom:0}
+.rule strong{color:#ff9b35}
+.status{color:#ffc477;font-weight:bold;margin-top:12px;font-size:13px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#11131b;border-top:1px solid #292b35;display:flex;justify-content:space-around;padding:13px 5px}
 nav a{color:#bbb;text-decoration:none;font-size:12px}
 nav a.current{color:#ff9b35}
@@ -40,11 +42,8 @@ nav a.current{color:#ff9b35}
 
 <div class="card">
 <div class="label">Your Referral Link</div>
-
 <input id="refLink" readonly placeholder="Loading referral link...">
-
 <button id="copyBtn">Copy Referral Link</button>
-
 <div id="message" class="note"></div>
 </div>
 
@@ -55,9 +54,39 @@ nav a.current{color:#ff9b35}
 
 <div class="card">
 <div class="label">Referral Earnings</div>
-<div class="value" id="refEarnings">$0.00</div>
+<div class="value" id="refEarnings">৳0.00</div>
 <p class="note">
 শুধু যাচাইকৃত ও সম্পন্ন Referral Commission এখানে দেখানো হবে।
+</p>
+</div>
+
+<div class="card">
+<div class="label">Referral Commission Rules</div>
+
+<div class="value">৳৪৫</div>
+
+<div class="rule">
+<span>প্রতি Referral কমিশন</span>
+<strong>৳৪৫</strong>
+</div>
+
+<div class="rule">
+<span>প্রয়োজনীয় Task</span>
+<strong>৫টি</strong>
+</div>
+
+<div class="rule">
+<span>Task Approval</span>
+<strong>Admin Verified</strong>
+</div>
+
+<div class="status">
+কমিশন পাওয়ার আগে ৫টি Task Admin দ্বারা অনুমোদিত হতে হবে।
+</div>
+
+<p class="note">
+৫টি Task অনুমোদন না হওয়া পর্যন্ত Referral কমিশন Pending থাকবে।
+এই পেজে নিয়ম দেখানো হচ্ছে; প্রকৃত Task যাচাই ও কমিশন জমার ব্যবস্থা আলাদাভাবে যাচাই করা প্রয়োজন।
 </p>
 </div>
 
@@ -73,7 +102,6 @@ nav a.current{color:#ff9b35}
 <script>
 
 const SUPABASE_URL="https://hbvtnlwwafmwdfaibrrz.supabase.co";
-
 const SUPABASE_KEY="sb_publishable_PBEsz-_TswIKq8W3rTFaOg_UVAbfPTk";
 
 const db=window.supabase.createClient(
@@ -122,7 +150,7 @@ async function start(){
 
   refCount.textContent=Number(count||0);
 
-  // All completed referral commissions
+  // Existing completed referral transactions
   const {data:transactions,error:txError}=await db
    .from("wallet_transactions")
    .select("amount")
@@ -133,12 +161,13 @@ async function start(){
 
   if(txError)throw txError;
 
+  // Display-only conversion. Does not change database balance.
   const total=(transactions||[]).reduce(
    (sum,item)=>sum+Number(item.amount||0),
    0
   );
 
-  earnings.textContent="$"+total.toFixed(2);
+  earnings.textContent="৳"+(total*122).toFixed(2);
 
  }catch(error){
 
@@ -147,9 +176,7 @@ async function start(){
   refCount.textContent="লোড হয়নি";
   earnings.textContent="লোড হয়নি";
 
-  showMessage(
-   "Referral তথ্য লোড করতে সমস্যা হয়েছে।"
-  );
+  showMessage("Referral তথ্য লোড করতে সমস্যা হয়েছে।");
 
  }
 
@@ -167,14 +194,12 @@ async function copyLink(){
  try{
 
   await navigator.clipboard.writeText(input.value);
-
   showMessage("Referral Link সফলভাবে Copy হয়েছে।");
 
  }catch(error){
 
   input.focus();
   input.select();
-
   showMessage("লিংকটি নির্বাচন করা হয়েছে। Copy করুন।");
 
  }
@@ -188,4 +213,4 @@ start();
 </script>
 
 </body>
-</html>
+ </html>
