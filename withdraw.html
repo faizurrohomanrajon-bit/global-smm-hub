@@ -3,42 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080f1d">
+<meta name="theme-color" content="#ffffff">
 <title>Withdrawal | GLOBAL EARNING</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080f1d;color:#fff;font-family:Arial,sans-serif;padding-bottom:90px}
-header{padding:18px;background:#0b1728;border-bottom:1px solid #263b50}
-.logo{font-size:20px;font-weight:bold;color:#4ade80}
-main{max-width:650px;margin:auto;padding:20px}
-.hero{padding:23px;background:linear-gradient(130deg,#155c43,#142d4c);border:1px solid #267c58;border-radius:17px}
+body{
+ background:#f4f8f6;color:#18352b;
+ font-family:Arial,sans-serif;padding-bottom:85px
+}
+header{
+ padding:18px;background:#fff;
+ border-bottom:1px solid #e1eee7;
+ box-shadow:0 2px 8px #00000008
+}
+.logo{font-size:20px;font-weight:bold;color:#15945b}
+main{max-width:650px;margin:auto;padding:18px}
+.hero{
+ padding:23px;background:linear-gradient(130deg,#087b49,#19ad70);
+ border-radius:17px;color:white;
+ box-shadow:0 5px 15px #15945b22
+}
 .hero h2{margin-bottom:10px}
-.hero p{font-size:13px;color:#d1fae5}
-.balance{font-size:34px;color:#4ade80;font-weight:bold;margin-top:15px}
-.card{margin-top:18px;background:#111f33;border:1px solid #263e59;border-radius:15px;padding:19px}
-.card h3{color:#4ade80;margin-bottom:17px}
-label{display:block;font-size:13px;color:#cbd5e1;margin:15px 0 7px}
-input,select{width:100%;padding:13px;background:#081527;border:1px solid #34465d;border-radius:9px;color:white;font-size:14px}
-button{width:100%;padding:14px;border:0;border-radius:9px;background:#4ade80;color:#052e20;font-weight:bold;margin-top:17px;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.note{font-size:12px;color:#94a3b8;line-height:1.7;margin-top:12px}
-.minimum{font-size:13px;color:#4ade80;margin-top:9px}
-.calculation{margin-top:14px;padding:13px;background:#081527;border:1px solid #29415b;border-radius:10px;font-size:13px;line-height:1.9;color:#cbd5e1}
-.calculation b{color:#4ade80}
-.item{padding:13px 0;border-bottom:1px solid #293c54;font-size:12px;line-height:1.8;overflow-wrap:anywhere}
-.status{font-size:12px;color:#94a3b8;margin-top:12px;line-height:1.6;overflow-wrap:anywhere}
-.pending{color:#fbbf24}
-.approved{color:#4ade80}
-.rejected{color:#f87171}
-.paid{color:#60a5fa}
-nav{position:fixed;bottom:0;left:0;right:0;background:#081221;border-top:1px solid #29415b;display:flex;justify-content:space-around;padding:11px 3px;z-index:10}
-nav a{color:#91a2b8;text-decoration:none;text-align:center;font-size:10px;flex:1}
+.hero p{font-size:13px;color:#e2fff0}
+.balance{font-size:34px;font-weight:bold;margin-top:15px}
+.card{
+ margin-top:17px;background:#fff;
+ border:1px solid #e1eee7;border-radius:15px;
+ padding:19px;box-shadow:0 3px 12px #00000006
+}
+.card h3{color:#12834f;margin-bottom:16px}
+label{display:block;font-size:13px;color:#456457;margin:15px 0 7px}
+input,select{
+ width:100%;padding:13px;background:#f8fbf9;
+ border:1px solid #d6e7dd;border-radius:9px;
+ color:#18352b;font-size:14px
+}
+button{
+ width:100%;padding:14px;border:0;border-radius:9px;
+ background:#15945b;color:white;font-weight:bold;
+ margin-top:17px;cursor:pointer
+}
+.note{font-size:12px;color:#71877c;line-height:1.7;margin-top:12px}
+.minimum{font-size:13px;color:#15945b;margin-top:9px}
+.calculation{
+ margin-top:14px;padding:13px;background:#f1faf5;
+ border:1px solid #d5eee0;border-radius:10px;
+ font-size:13px;line-height:2;color:#456457
+}
+.calculation b{color:#12834f}
+.item{
+ padding:13px 0;border-bottom:1px solid #e5eee9;
+ font-size:12px;line-height:1.8;overflow-wrap:anywhere
+}
+.status{font-size:12px;color:#71877c;margin-top:12px;line-height:1.6}
+.pending{color:#bd8500}
+.approved{color:#15945b}
+.rejected{color:#dc4444}
+.paid{color:#2676c8}
+.rate-info{
+ margin-top:12px;padding:11px;background:#f1faf5;
+ border-radius:9px;font-size:12px;color:#456457;line-height:1.7
+}
+nav{
+ position:fixed;bottom:0;left:0;right:0;
+ background:#fff;border-top:1px solid #e1eee7;
+ display:flex;justify-content:space-around;
+ padding:11px 3px;z-index:10
+}
+nav a{
+ color:#81948a;text-decoration:none;text-align:center;
+ font-size:10px;flex:1
+}
 nav a span{display:block;font-size:20px;margin-bottom:5px}
-nav a.active{color:#4ade80}
-@media(max-width:400px){main{padding:15px}.balance{font-size:30px}}
+nav a.active{color:#15945b}
+@media(max-width:400px){
+ main{padding:13px}.balance{font-size:29px}
+}
 </style>
 </head>
 
@@ -51,10 +94,10 @@ nav a.active{color:#4ade80}
 <main>
 
 <section class="hero">
- <h2>💸 Withdraw Your Earnings</h2>
- <p>আপনার উপলব্ধ USD Wallet Balance</p>
- <div class="balance" id="balance">$0.00</div>
- <p id="pending">Pending: $0.00</p>
+ <h2>💸 Withdrawal</h2>
+ <p>আপনার Wallet Balance (বাংলাদেশি টাকা)</p>
+ <div class="balance" id="balance">৳0.00</div>
+ <p id="pending">Pending: ৳0.00</p>
 </section>
 
 <section class="card">
@@ -64,35 +107,33 @@ nav a.active{color:#4ade80}
  <select id="method">
   <option value="bKash">bKash</option>
   <option value="Nagad">Nagad</option>
-  <option value="USDT BEP20">USDT BEP20</option>
  </select>
 
- <label>আপনি হাতে কত USD পেতে চান?</label>
- <input id="amount" type="number" min="0.50" max="1000000"
+ <label>কত টাকা উত্তোলন করতে চান?</label>
+ <input id="amount" type="number" min="55"
  step="0.01" inputmode="decimal"
- placeholder="সর্বনিম্ন 0.50 USD">
+ placeholder="সর্বনিম্ন 55 টাকা">
 
- <p class="minimum">সর্বনিম্ন হাতে পাবেন: $0.50</p>
+ <p class="minimum">সর্বনিম্ন Withdrawal: ৳55</p>
 
  <div class="calculation">
-  আপনি পাবেন: <b id="receivePreview">$0.50</b><br>
-  ২০% ফি: <b id="feePreview">$0.13</b><br>
-  Wallet থেকে কাটবে: <b id="debitPreview">$0.63</b>
+  আপনি পাবেন: <b id="receivePreview">৳0.00</b><br>
+  Withdrawal Fee: <b>৳0.00 (0%)</b><br>
+  মোট Amount: <b id="debitPreview">৳0.00</b><br>
+  USD Equivalent: <b id="usdPreview">$0.00</b>
  </div>
 
- <label id="addressLabel">bKash Number</label>
- <input id="address" type="text" maxlength="200"
- autocomplete="off" placeholder="আপনার bKash Number">
-
- <p class="note" id="networkNote">
- আপনার নিজের পেমেন্ট অ্যাকাউন্টের তথ্য দিন।
- </p>
+ <div class="rate-info" id="rateInfo">
+  অ্যাডমিন নির্ধারিত USD রেট এখনো সেট করা হয়নি।
+ </div>
 
  <button type="button" id="submitBtn">
- Submit Withdrawal Request
+  Withdrawal হিসাব দেখুন
  </button>
 
- <p class="status" id="message"></p>
+ <p class="status" id="message">
+  এটি ডেমো হিসাব। কোনো Withdrawal Request জমা হবে না।
+ </p>
 </section>
 
 <section class="card">
@@ -114,89 +155,61 @@ nav a.active{color:#4ade80}
 const SUPABASE_URL="https://hbvtnlwwafmwdfaibrrz.supabase.co";
 const SUPABASE_KEY="sb_publishable_PBEsz-_TswIKq8W3rTFaOg_UVAbfPTk";
 
+// এখানে এখনো অ্যাডমিন রেট যুক্ত করা হয়নি।
+const ADMIN_USD_TO_BDT_RATE=0;
+
 const db=window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
+ SUPABASE_URL,SUPABASE_KEY
 );
 
 let user=null;
-let walletBalance=0;
-let submitting=false;
+let walletUSD=0;
 
 const el=id=>document.getElementById(id);
+const MIN_WITHDRAWAL_BDT=55;
 
-const MIN_NET_WITHDRAWAL=0.50;
-const FEE_RATE=0.20;
+function taka(value){
+ return "৳"+Number(value||0).toLocaleString(
+  "en-US",{minimumFractionDigits:2,maximumFractionDigits:2}
+ );
+}
 
-function money(value){
- const number=Number(value||0);
- return "$"+(Number.isFinite(number)?number:0).toFixed(2);
+function usd(value){
+ return "$"+Number(value||0).toFixed(2);
 }
 
 function escapeHtml(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
  }[c]));
 }
 
-function showMessage(text,color="#fbbf24"){
- el("message").textContent=text;
+function showMessage(message,color="#71877c"){
+ el("message").textContent=message;
  el("message").style.color=color;
-}
-
-function calculateAmounts(netAmount){
- const net=Number(netAmount)||0;
- const gross=Number((net/(1-FEE_RATE)).toFixed(3));
- const fee=Number((gross-net).toFixed(3));
-
- return {net,gross,fee};
 }
 
 function updatePreview(){
 
  const amount=Number(el("amount").value);
+ const rate=ADMIN_USD_TO_BDT_RATE;
 
  if(!Number.isFinite(amount)||amount<=0){
-  el("receivePreview").textContent=money(0);
-  el("feePreview").textContent=money(0);
-  el("debitPreview").textContent=money(0);
+  el("receivePreview").textContent=taka(0);
+  el("debitPreview").textContent=taka(0);
+  el("usdPreview").textContent=usd(0);
   return;
  }
 
- const values=calculateAmounts(amount);
+ el("receivePreview").textContent=taka(amount);
+ el("debitPreview").textContent=taka(amount);
 
- el("receivePreview").textContent=money(values.net);
- el("feePreview").textContent="$"+values.fee.toFixed(3);
- el("debitPreview").textContent="$"+values.gross.toFixed(3);
-}
-
-function updateFields(){
-
- const method=el("method").value;
-
- if(method==="USDT BEP20"){
-
-  el("addressLabel").textContent="USDT BEP20 Wallet Address";
-  el("address").placeholder="আপনার BEP20 Address";
-
-  el("networkNote").textContent=
-   "শুধুমাত্র BNB Smart Chain (BEP20) Network।";
-
+ if(rate>0){
+  el("usdPreview").textContent=usd(amount/rate);
  }else{
-
-  el("addressLabel").textContent=method+" Number";
-  el("address").placeholder="আপনার "+method+" Number";
-
-  el("networkNote").textContent=
-   "আপনার নিজের "+method+" অ্যাকাউন্টের তথ্য দিন।";
-
+  el("usdPreview").textContent="রেট পাওয়া যায়নি";
  }
-
- el("address").value="";
 }
 
 async function loadWallet(){
@@ -211,15 +224,22 @@ async function loadWallet(){
  if(error)throw error;
 
  if(!data){
-  throw new Error("আপনার USD Wallet তৈরি হয়নি।");
+  throw new Error("আপনার Wallet তৈরি হয়নি।");
  }
 
- walletBalance=Number(data.balance||0);
+ walletUSD=Number(data.balance||0);
 
- el("balance").textContent=money(walletBalance);
+ if(ADMIN_USD_TO_BDT_RATE>0){
+  const balanceBDT=walletUSD*ADMIN_USD_TO_BDT_RATE;
+  const pendingBDT=Number(data.pending_balance||0)*
+   ADMIN_USD_TO_BDT_RATE;
 
- el("pending").textContent=
-  "Pending: "+money(data.pending_balance);
+  el("balance").textContent=taka(balanceBDT);
+  el("pending").textContent="Pending: "+taka(pendingBDT);
+ }else{
+  el("balance").textContent="রেট অপেক্ষমাণ";
+  el("pending").textContent="অ্যাডমিন রেট সেট হলে BDT দেখা যাবে";
+ }
 }
 
 async function loadHistory(){
@@ -234,10 +254,8 @@ async function loadHistory(){
  if(error)throw error;
 
  if(!data||data.length===0){
-
   el("history").textContent=
-   "এখনো কোনো Withdrawal Request নেই।";
-
+   "এখনো কোনো Withdrawal History নেই।";
   return;
  }
 
@@ -246,10 +264,13 @@ async function loadHistory(){
   const status=String(item.status||"pending").toLowerCase();
 
   let statusClass="pending";
-
   if(status==="approved")statusClass="approved";
   if(status==="rejected")statusClass="rejected";
   if(status==="paid")statusClass="paid";
+
+  const amountBDT=ADMIN_USD_TO_BDT_RATE>0
+   ?taka(Number(item.amount||0)*ADMIN_USD_TO_BDT_RATE)
+   :"রেট অপেক্ষমাণ";
 
   const date=item.created_at
    ?new Date(item.created_at).toLocaleString()
@@ -257,7 +278,7 @@ async function loadHistory(){
 
   return `
    <div class="item">
-    <b>আপনি পাবেন: ${money(item.amount)}</b><br>
+    <b>Amount: ${escapeHtml(amountBDT)}</b><br>
     Method: ${escapeHtml(item.method)}<br>
     Status:
     <span class="${statusClass}">
@@ -266,14 +287,12 @@ async function loadHistory(){
     ${escapeHtml(date)}
    </div>
   `;
-
  }).join("");
 }
 
 async function loadPage(){
 
  try{
-
   const {data,error}=await db.auth.getUser();
 
   if(error||!data.user){
@@ -287,167 +306,57 @@ async function loadPage(){
   await loadHistory();
 
  }catch(error){
-
   console.error(error);
-
   showMessage(
    error.message||"Wallet তথ্য লোড করা যায়নি।",
-   "#f87171"
+   "#dc4444"
   );
-
   el("history").textContent="History load failed.";
-
  }
 }
 
-async function submitWithdrawal(){
+function previewWithdrawal(){
 
- if(submitting)return;
+ const amount=Number(el("amount").value);
 
- const btn=el("submitBtn");
-
- const netAmount=Number(el("amount").value);
- const method=el("method").value;
- const address=el("address").value.trim();
-
- showMessage("");
-
- if(!user){
-  showMessage("প্রথমে Login করুন।","#f87171");
+ if(!Number.isFinite(amount)||amount<MIN_WITHDRAWAL_BDT){
+  showMessage("সর্বনিম্ন Withdrawal Amount ৳55।","#dc4444");
   return;
  }
 
- if(!Number.isFinite(netAmount)||netAmount<MIN_NET_WITHDRAWAL){
-
+ if(ADMIN_USD_TO_BDT_RATE<=0){
   showMessage(
-   "সর্বনিম্ন হাতে পাওয়ার Amount হলো $0.50।",
-   "#f87171"
+   "অ্যাডমিন নির্ধারিত USD রেট এখনো যুক্ত হয়নি।",
+   "#dc4444"
   );
-
   return;
  }
 
- if(Math.abs(netAmount*100-Math.round(netAmount*100))>0.000001){
+ const usdNeeded=amount/ADMIN_USD_TO_BDT_RATE;
+ const availableBDT=walletUSD*ADMIN_USD_TO_BDT_RATE;
 
-  showMessage(
-   "সর্বোচ্চ দুই দশমিক পর্যন্ত Amount দিন।",
-   "#f87171"
-  );
-
+ if(amount>availableBDT){
+  showMessage("আপনার Wallet Balance যথেষ্ট নয়।","#dc4444");
   return;
  }
 
- const amounts=calculateAmounts(netAmount);
-
- if(amounts.gross>walletBalance+0.000001){
-
-  showMessage(
-   "ফি-সহ মোট $"+amounts.gross.toFixed(3)+
-   " দরকার। আপনার Available Balance যথেষ্ট নয়।",
-   "#f87171"
-  );
-
-  return;
- }
-
- if(!address||address.length<5||address.length>200){
-
-  showMessage(
-   "সঠিক Payment Address বা Number লিখুন।",
-   "#f87171"
-  );
-
-  return;
- }
-
- if(!["bKash","Nagad","USDT BEP20"].includes(method)){
-
-  showMessage(
-   "সঠিক Payment Method নির্বাচন করুন।",
-   "#f87171"
-  );
-
-  return;
- }
-
- if(!confirm(
-  "Withdrawal Request জমা দিতে চান?\n"+
-  "আপনি পাবেন: "+money(amounts.net)+"\n"+
-  "২০% ফি: $"+amounts.fee.toFixed(3)+"\n"+
-  "Wallet থেকে কাটবে: $"+amounts.gross.toFixed(3)+"\n"+
-  "Method: "+method
- )){
-
-  return;
- }
-
- submitting=true;
- btn.disabled=true;
- btn.textContent="Submitting...";
-
- showMessage("Request জমা হচ্ছে...");
-
- try{
-
-  const {data,error}=await db.rpc(
-   "request_worker_withdrawal_v2",
-   {
-    p_amount_usd:amounts.gross,
-    p_method:method,
-    p_payout_address:address
-   }
-  );
-
-  if(error)throw error;
-
-  el("amount").value="";
-  el("address").value="";
-
-  updatePreview();
-
-  showMessage(
-   "✓ Request জমা হয়েছে। Admin যাচাই করবেন।",
-   "#4ade80"
-  );
-
-  try{
-   await loadWallet();
-  }catch(e){
-   console.error("Wallet refresh:",e);
-  }
-
-  try{
-   await loadHistory();
-  }catch(e){
-   console.error("History refresh:",e);
-   el("history").textContent=
-    "Request জমা হয়েছে। History পরে আবার দেখুন।";
-  }
-
- }catch(error){
-
-  console.error(error);
-
-  showMessage(
-   "Request ব্যর্থ: "+(error.message||"আবার চেষ্টা করুন।"),
-   "#f87171"
-  );
-
- }finally{
-
-  submitting=false;
-  btn.disabled=false;
-  btn.textContent="Submit Withdrawal Request";
-
- }
-
+ showMessage(
+  "ডেমো হিসাব: "+taka(amount)+
+  " = "+usd(usdNeeded)+
+  "। কোনো Request জমা বা টাকা কাটা হয়নি।",
+  "#15945b"
+ );
 }
 
-el("method").addEventListener("change",updateFields);
 el("amount").addEventListener("input",updatePreview);
-el("submitBtn").addEventListener("click",submitWithdrawal);
+el("submitBtn").addEventListener("click",previewWithdrawal);
 
-updateFields();
+if(ADMIN_USD_TO_BDT_RATE>0){
+ el("rateInfo").textContent=
+  "অ্যাডমিন নির্ধারিত রেট: ১ USD = ৳"+
+  ADMIN_USD_TO_BDT_RATE;
+}
+
 updatePreview();
 loadPage();
 
