@@ -4,376 +4,154 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f7f9fb">
+<meta name="theme-color" content="#087f91">
 <title>GLOBAL EARNING | Tasks</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
-:root{
- --green:#07885f;
- --green2:#07996b;
- --ink:#172333;
- --muted:#82909c;
- --line:#e7ecef;
- --page:#f7f9fb;
- --white:#fff;
-}
+*{box-sizing:border-box}
 body{
- font-family:Arial,sans-serif;
- background:var(--page);
- color:var(--ink);
- padding-bottom:90px;
+ margin:0;background:#f5f8fa;color:#263746;
+ font-family:Arial,sans-serif;padding-bottom:85px
 }
-button,input,textarea{font-family:inherit}
-a{text-decoration:none;color:inherit}
-
-.container{
- max-width:760px;
- margin:auto;
- padding:18px 15px;
+header{
+ background:#fff;padding:22px 18px;
+ display:flex;justify-content:space-between;align-items:center;
+ border-bottom:1px solid #e7edf0
 }
-.topbar{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:23px 18px 12px;
+.brand{font-size:18px;font-weight:900;color:#087f91}
+.brand span{color:#19b66b}
+#userStatus{font-size:11px;color:#15965a}
+.container{max-width:760px;margin:auto;padding:18px 15px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:10px}
+h1{font-size:27px;margin:15px 0 22px}
+h2{font-size:19px}
+button{border:0;border-radius:12px;padding:12px 16px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5}
+.green-btn{
+ background:#07865e;color:white;
+ box-shadow:0 4px 12px #07865e20
 }
-.topbar h1{font-size:30px;font-weight:800}
-.search-icon{
- border:0;background:transparent;
- font-size:27px;color:var(--ink);
- cursor:pointer;
+.balance{
+ background:linear-gradient(120deg,#07865e,#10a17c);
+ color:white;border-radius:19px;padding:20px;margin:15px 0 22px
 }
-#userStatus{
- font-size:11px;
- color:var(--green);
- margin:0 18px 10px;
-}
-.search{
- display:none;
- width:100%;
- padding:15px;
- border:1px solid var(--line);
- border-radius:13px;
- background:#fff;
- color:var(--ink);
- font-size:15px;
- margin:12px 0;
- outline:none;
-}
-.search.show{display:block}
-.search:focus{border-color:var(--green)}
-
+.small{font-size:12px;opacity:.85}
+.balance-number{font-size:35px;font-weight:900;margin:9px 0}
 .tabs{
- display:flex;
- gap:8px;
- margin:15px 0;
- background:#edf1f3;
- border-radius:13px;
- padding:5px;
+ display:flex;gap:7px;background:#eaf0f1;
+ padding:5px;border-radius:14px;margin:20px 0
 }
-.tabs button{
- flex:1;
- border:0;
- border-radius:10px;
- padding:12px 7px;
- background:transparent;
- color:#71808b;
- font-size:12px;
- font-weight:bold;
+.tabs button{flex:1;background:transparent;color:#73818b}
+.tabs button.active{background:#07865e;color:white}
+.search{
+ width:100%;padding:15px;border-radius:13px;
+ background:white;border:1px solid #e2e9eb;
+ color:#263746;font-size:15px;margin:12px 0 20px
 }
-.tabs button.active{
- background:var(--green);
- color:white;
- box-shadow:0 3px 8px #07885f25;
-}
-
-.filters{
- display:flex;
- gap:9px;
- overflow-x:auto;
- padding:7px 0 14px;
- scrollbar-width:none;
-}
-.filters::-webkit-scrollbar{display:none}
-.filter{
- flex-shrink:0;
- background:#fff;
- border:1px solid var(--line);
- color:#697782;
- border-radius:22px;
- padding:10px 15px;
- font-size:11px;
- font-weight:bold;
-}
-.filter.active{
- background:#e6f6ef;
- border-color:#b9e5d2;
- color:var(--green);
-}
-
-.list-heading{
- display:flex;
- justify-content:space-between;
- align-items:center;
- margin:13px 2px;
-}
-.list-heading h2{
- font-size:17px;
- font-weight:800;
-}
-.list-heading span{
- font-size:12px;
- color:var(--muted);
-}
-
 .task-card{
- display:flex;
- align-items:center;
- gap:13px;
- background:#fff;
- border:1px solid #e8edef;
- border-radius:22px;
- padding:18px 13px;
- margin:13px 0;
- box-shadow:0 2px 5px #17233312;
+ background:white;border:1px solid #e7edf0;
+ border-radius:19px;padding:17px;margin:14px 0;
+ box-shadow:0 3px 12px #2637460c
 }
+.task-head{display:flex;align-items:center;gap:12px}
 .task-icon{
- width:70px;
- height:70px;
- flex-shrink:0;
- border-radius:17px;
- background:var(--green);
- color:white;
- display:grid;
- place-items:center;
- font-size:32px;
-}
-.task-info{
- flex:1;
- min-width:0;
+ width:52px;height:52px;border-radius:14px;
+ background:#e6f6f0;display:grid;place-items:center;
+ font-size:25px;flex-shrink:0
 }
 .task-title{
- font-size:17px;
- font-weight:800;
- line-height:1.4;
- overflow-wrap:anywhere;
- margin-bottom:5px;
+ font-size:17px;font-weight:bold;line-height:1.5;
+ overflow-wrap:anywhere
 }
-.task-description{
- color:#788691;
- font-size:12px;
- line-height:1.55;
- overflow-wrap:anywhere;
-}
+.task-meta{font-size:12px;color:#87939b;margin-top:5px}
+.task-start{margin-left:auto;min-width:78px}
 .task-reward{
- color:var(--green);
- font-size:21px;
- font-weight:900;
- margin-top:10px;
+ display:flex;gap:15px;flex-wrap:wrap;margin:14px 0 10px
 }
-.task-meta{
- font-size:10px;
- color:#9aa4ac;
- margin-top:5px;
-}
-.task-start{
- flex-shrink:0;
- min-width:88px;
- border:0;
- border-radius:13px;
- padding:17px 12px;
- background:var(--green);
- color:white;
- font-size:14px;
- font-weight:bold;
- cursor:pointer;
-}
-.task-start:active{transform:scale(.97)}
-.task-start:disabled{opacity:.5}
-
+.reward{color:#07865e;font-size:17px;font-weight:bold}
 .detail{
- display:none;
- flex-basis:100%;
- width:100%;
- margin-top:15px;
- padding-top:15px;
- border-top:1px solid var(--line);
-}
-.task-card.expanded{flex-wrap:wrap}
-.detail h3{font-size:15px;margin-bottom:10px}
-.detail p{
- color:#71808b;
- font-size:13px;
- line-height:1.7;
- margin-bottom:9px;
- overflow-wrap:anywhere;
+ display:none;background:#f7fafb;border:1px solid #e4ebed;
+ border-radius:13px;padding:14px;margin-top:14px
 }
 .detail textarea{
- width:100%;
- min-height:105px;
- padding:13px;
- border:1px solid var(--line);
- border-radius:12px;
- background:#f8fafb;
- color:var(--ink);
- font-size:14px;
- resize:vertical;
- margin:8px 0;
- outline:none;
+ width:100%;min-height:110px;padding:12px;
+ background:white;color:#263746;border:1px solid #dce5e8;
+ border-radius:10px;resize:vertical;margin:10px 0;
+ font-family:Arial
 }
-.detail textarea:focus{border-color:var(--green)}
-.submit-btn{
- width:100%;
- border:0;
- border-radius:12px;
- padding:15px;
- background:var(--green);
- color:white;
- font-weight:bold;
- font-size:14px;
- cursor:pointer;
-}
-.submit-btn:disabled{opacity:.55}
-.task-link{
- display:inline-block;
- color:var(--green);
- font-size:13px;
- margin:8px 0;
- overflow-wrap:anywhere;
-}
-.result{
- font-size:12px;
- margin-top:10px;
- line-height:1.6;
-}
+.muted{color:#84919b;font-size:13px;line-height:1.7}
 .empty{
- background:#fff;
- border:1px solid var(--line);
- border-radius:17px;
- text-align:center;
- padding:30px 15px;
- color:var(--muted);
- font-size:13px;
- line-height:1.8;
-}
-.history-heading{
- margin:32px 2px 13px;
- font-size:18px;
-}
-.history-card{
- background:#fff;
- border:1px solid var(--line);
- border-radius:15px;
- padding:15px;
- margin:10px 0;
- box-shadow:0 2px 5px #17233308;
-}
-.history-id{font-size:11px;color:var(--muted)}
-.history-status{font-size:15px;font-weight:bold;margin:9px 0}
-.history-date{font-size:11px;color:var(--muted)}
-.status-pending{color:#d69a16}
-.status-approved{color:var(--green)}
-.status-rejected{color:#e45d5d}
-.message{
- color:var(--muted);
- font-size:13px;
- line-height:1.7;
- margin:12px 2px;
+ text-align:center;padding:25px;color:#84919b;
+ background:white;border-radius:15px;border:1px solid #e7edf0
 }
 .bottom-nav{
- position:fixed;
- bottom:0;left:0;right:0;
- z-index:20;
- display:flex;
- justify-content:space-around;
- background:#fff;
- border-top:1px solid var(--line);
- padding:9px 2px calc(9px + env(safe-area-inset-bottom));
- box-shadow:0 -3px 14px #17233308;
+ position:fixed;bottom:0;left:0;right:0;
+ background:white;border-top:1px solid #e7edf0;
+ display:flex;justify-content:space-around;
+ padding:9px 3px calc(9px + env(safe-area-inset-bottom));
+ z-index:10
 }
 .nav-item{
- flex:1;
- min-width:0;
- display:flex;
- flex-direction:column;
- align-items:center;
- gap:5px;
- color:#83909c;
- font-size:11px;
- font-weight:600;
+ color:#84919b;text-decoration:none;text-align:center;
+ font-size:11px;flex:1;padding:5px
 }
-.nav-icon{font-size:22px}
-.nav-item.active{color:var(--green)}
-.nav-item.active .nav-icon{
- background:#e8f5ef;
- border-radius:20px;
- padding:5px 23px;
-}
-.refresh{
- border:1px solid #cce9db;
- border-radius:20px;
- padding:8px 12px;
- background:#eaf7f0;
- color:var(--green);
- font-size:11px;
- font-weight:bold;
-}
-.refresh:disabled{opacity:.5}
-
-@media(min-width:700px){
+.nav-item span{display:block;font-size:21px;margin-bottom:5px}
+.nav-item.active{color:#087f91;font-weight:bold}
+.status-pending{color:#d49a13}
+.status-approved{color:#15965a}
+.status-rejected{color:#dc5555}
+.result{margin-top:10px}
+.section-title{margin:27px 0 12px}
+@media(min-width:650px){
  .container{padding:25px}
- .topbar{max-width:810px;margin:auto;padding-top:30px}
- .task-card{padding:20px}
- .task-icon{width:76px;height:76px}
- .bottom-nav{max-width:760px;left:50%;transform:translateX(-50%);border-radius:16px 16px 0 0}
 }
 </style>
 </head>
 
 <body>
 
-<header class="topbar">
- <h1>Tasks</h1>
- <button class="search-icon" id="searchToggle" aria-label="Search">⌕</button>
+<header>
+ <div class="brand">GLOBAL<span> EARNING</span> 🌍</div>
+ <div id="userStatus">Checking Login...</div>
 </header>
-
-<div id="userStatus">● Checking Login...</div>
 
 <main class="container">
 
- <input id="search" class="search" placeholder="⌕ Search tasks..." oninput="renderTasks()">
+ <h1>Tasks</h1>
+
+ <div class="balance">
+  <div class="small">AVAILABLE TASKS</div>
+  <div class="balance-number" id="taskCount">0</div>
+  <div class="small">এখনকার উপলভ্য কাজ</div>
+ </div>
 
  <div class="tabs">
-  <button id="quickTab" class="active" onclick="setMode('quick')">QUICK TASKS</button>
-  <button id="highTab" onclick="setMode('high')">HIGH VALUE</button>
+  <button id="quickTab" class="active" onclick="setMode('quick')">
+   QUICK TASKS
+  </button>
+  <button id="highTab" onclick="setMode('high')">
+   HIGH VALUE
+  </button>
  </div>
 
- <div class="filters" id="filters">
-  <button class="filter active" data-category="all">ALL</button>
-  <button class="filter" data-category="typing">TYPING</button>
-  <button class="filter" data-category="data-entry">DATA ENTRY</button>
-  <button class="filter" data-category="pdf-to-word">PDF TO WORD</button>
-  <button class="filter" data-category="product-listing">PRODUCT LISTING</button>
-  <button class="filter" data-category="website-testing">WEBSITE TESTING</button>
-  <button class="filter" data-category="other">OTHER JOBS</button>
- </div>
+ <input id="search" class="search"
+ placeholder="⌕ Search tasks..."
+ oninput="renderTasks()">
 
- <div class="list-heading">
+ <div class="topline">
   <h2>Available Tasks</h2>
-  <div>
-   <span id="availableCount">0</span>
-   <button class="refresh" id="refreshBtn" onclick="loadTasks()">↻ Refresh</button>
-  </div>
+  <button class="green-btn" id="refreshBtn" onclick="loadTasks()">
+   ↻ Refresh
+  </button>
  </div>
 
- <div id="taskMessage" class="message">Loading tasks...</div>
+ <p class="muted" id="taskMessage">Loading tasks...</p>
  <div id="taskList"></div>
 
  <section id="myTaskSection">
-  <h2 class="history-heading">My Task History</h2>
-  <div id="submissionMessage" class="message">Loading...</div>
+  <h2 class="section-title">My Task History</h2>
+  <div id="submissionMessage" class="muted">Loading...</div>
   <div id="mySubmissions"></div>
  </section>
 
@@ -381,19 +159,19 @@ a{text-decoration:none;color:inherit}
 
 <nav class="bottom-nav">
  <a class="nav-item" href="dashboard.html">
-  <span class="nav-icon">⌂</span><span>Home</span>
+  <span>⌂</span>HOME
  </a>
  <a class="nav-item active" href="tasks.html">
-  <span class="nav-icon">☷</span><span>Tasks</span>
+  <span>☷</span>TASKS
  </a>
- <a class="nav-item" href="referral.html">
-  <span class="nav-icon">♧</span><span>Referrals</span>
+ <a class="nav-item" href="my-tasks.html">
+  <span>▤</span>MY TASKS
  </a>
  <a class="nav-item" href="wallet.html">
-  <span class="nav-icon">▣</span><span>Wallet</span>
+  <span>▣</span>WALLET
  </a>
  <a class="nav-item" href="profile.html">
-  <span class="nav-icon">♙</span><span>Profile</span>
+  <span>♙</span>PROFILE
  </a>
 </nav>
 
@@ -401,77 +179,44 @@ a{text-decoration:none;color:inherit}
 const SUPABASE_URL="https://hbvtnlwwafmwdfaibrrz.supabase.co";
 const SUPABASE_KEY="sb_publishable_PBEsz-_TswIKq8W3rTFaOg_UVAbfPTk";
 
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const db=window.supabase.createClient(
+ SUPABASE_URL,SUPABASE_KEY
+);
 
 let currentUser=null;
 let allTasks=[];
 let myTaskIds=[];
-let selectedCategory="all";
 let selectedMode="quick";
 
 const el=id=>document.getElementById(id);
 
 function safe(value){
  return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#039;"
  })[c]);
 }
 
 function safeUrl(value){
  try{
   const url=new URL(String(value||""));
-  if(url.protocol==="https:"||url.protocol==="http:")return url.href;
+  if(url.protocol==="https:"||url.protocol==="http:"){
+   return url.href;
+  }
  }catch(e){}
  return "";
 }
 
-function normalizeCategory(value){
- return String(value||"").toLowerCase().trim()
-  .replace(/[_–—]/g,"-").replace(/\s+/g," ");
-}
-
-function categoryName(value){
- const c=normalizeCategory(value);
- if(c.includes("typing"))return "typing";
- if(c.includes("data entry")||c.includes("data-entry"))return "data-entry";
- if(c.includes("pdf")||c.includes("word"))return "pdf-to-word";
- if(c.includes("product listing")||c.includes("product-listing"))return "product-listing";
- if(c.includes("website testing")||c.includes("website-testing"))return "website-testing";
- return "other";
-}
-
 function taskIcon(task){
- const c=categoryName(task.category);
- return {
-  "typing":"⌨️",
-  "data-entry":"📊",
-  "pdf-to-word":"📄",
-  "product-listing":"🛍️",
-  "website-testing":"🌐",
-  "other":"🤖"
- }[c];
-}
+ const c=String(task.category||"").toLowerCase();
 
-function categoryLabel(value){
- const c=categoryName(value);
- return {
-  "typing":"Typing",
-  "data-entry":"Data Entry",
-  "pdf-to-word":"PDF to Word",
-  "product-listing":"Product Listing",
-  "website-testing":"Website Testing",
-  "other":String(value||"Other Job")
- }[c];
-}
+ if(c.includes("typing"))return "⌨️";
+ if(c.includes("data"))return "📊";
+ if(c.includes("pdf"))return "📄";
+ if(c.includes("product"))return "🛍️";
+ if(c.includes("website"))return "🌐";
 
-function setInitialCategory(){
- const params=new URLSearchParams(window.location.search);
- if(params.has("category")){
-  selectedCategory=categoryName(params.get("category"));
- }
- document.querySelectorAll(".filter").forEach(btn=>{
-  btn.classList.toggle("active",btn.dataset.category===selectedCategory);
- });
+ return "⭐";
 }
 
 async function start(){
@@ -487,13 +232,12 @@ async function start(){
   currentUser=data.user;
   el("userStatus").textContent="● Worker Online";
 
-  setInitialCategory();
   await loadTasks();
   await loadMySubmissions();
 
  }catch(error){
   console.error(error);
-  el("taskMessage").textContent="অ্যাকাউন্ট লোড করা যায়নি। আবার চেষ্টা করুন।";
+  el("taskMessage").textContent="অ্যাকাউন্ট লোড করা যায়নি।";
  }
 }
 
@@ -533,12 +277,16 @@ async function loadTasks(){
    return;
   }
 
-  allTasks=(data||[]).filter(task=>!myTaskIds.includes(task.id));
+  allTasks=(data||[]).filter(task=>
+   !myTaskIds.includes(task.id)
+  );
+
+  el("taskCount").textContent=allTasks.length;
   renderTasks();
 
  }catch(error){
   console.error(error);
-  msg.textContent="কাজ লোড করতে সমস্যা হয়েছে। আবার চেষ্টা করুন।";
+  msg.textContent="কাজ লোড করতে সমস্যা হয়েছে।";
  }finally{
   refresh.disabled=false;
  }
@@ -552,63 +300,83 @@ function renderTasks(){
  box.innerHTML="";
 
  const list=allTasks.filter(task=>{
-  const category=categoryName(task.category);
-  const matchesCategory=selectedCategory==="all"||category===selectedCategory;
+  const searchText=(
+   (task.title||"")+" "+
+   (task.description||"")
+  ).toLowerCase();
 
-  const searchText=((task.title||"")+" "+(task.description||"")+" "+(task.category||"")).toLowerCase();
   const matchesSearch=searchText.includes(search);
-
   const reward=Number(task.reward_per_worker||0);
-  const matchesMode=selectedMode==="quick"?reward<1:reward>=1;
 
-  return matchesCategory&&matchesSearch&&matchesMode;
+  const matchesMode=selectedMode==="quick"
+   ? reward<1
+   : reward>=1;
+
+  return matchesSearch&&matchesMode;
  });
-
- el("availableCount").textContent=list.length;
 
  if(!list.length){
   msg.textContent="";
-  box.innerHTML='<div class="empty">কোনো কাজ পাওয়া যায়নি।<br>পরে আবার চেষ্টা করুন।</div>';
+  box.innerHTML=
+   '<div class="empty">কোনো কাজ পাওয়া যায়নি। পরে আবার দেখুন।</div>';
   return;
  }
 
  msg.textContent=list.length+"টি কাজ পাওয়া গেছে";
 
  list.forEach(task=>{
-  const card=document.createElement("article");
+  const card=document.createElement("div");
   card.className="task-card";
 
   const reward=Number(task.reward_per_worker||0);
   const jobUrl=safeUrl(task.job_url);
 
   card.innerHTML=`
-   <div class="task-icon">${taskIcon(task)}</div>
+   <div class="task-head">
+    <div class="task-icon">${taskIcon(task)}</div>
 
-   <div class="task-info">
-    <div class="task-title">${safe(task.title)}</div>
-    <div class="task-description">
-     ${safe(task.description||categoryLabel(task.category))}
+    <div style="flex:1;min-width:0">
+     <div class="task-title">${safe(task.title)}</div>
+     <div class="task-meta">
+      TASK #${safe(String(task.id).slice(0,8))}
+     </div>
     </div>
-    <div class="task-reward">$${reward.toFixed(2)}</div>
-    <div class="task-meta">
-     ${safe(categoryLabel(task.category))} · ${safe(task.workers_needed??0)} Workers
-    </div>
+
+    <button class="green-btn task-start">START</button>
    </div>
 
-   <button class="task-start">Start</button>
+   <div class="task-reward">
+    <span class="reward">+$${reward.toFixed(2)}</span>
+    <span class="task-meta">
+     👥 ${safe(task.workers_needed)} Workers
+    </span>
+   </div>
 
    <div class="detail">
     <h3>Task Details</h3>
-    <p>${safe(task.description||"কাজের বিস্তারিত তথ্য নেই।")}</p>
-    <p><strong>শর্ত:</strong> ${safe(task.requirements||"কোনো অতিরিক্ত শর্ত নেই")}</p>
 
-    ${task.deadline?`<p>Deadline: ${safe(new Date(task.deadline).toLocaleString())}</p>`:""}
+    <p class="muted">${safe(task.description||"")}</p>
 
-    ${jobUrl?`<a class="task-link" href="${safe(jobUrl)}" target="_blank" rel="noopener noreferrer">🔗 Open Task Link</a>`:""}
+    <p class="muted" style="margin-top:10px">
+     শর্ত: ${safe(task.requirements||"কোনো অতিরিক্ত শর্ত নেই")}
+    </p>
+
+    ${
+     task.deadline
+     ? `<p class="muted">Deadline: ${safe(new Date(task.deadline).toLocaleString())}</p>`
+     : ""
+    }
+
+    ${
+     jobUrl
+     ? `<a href="${safe(jobUrl)}" target="_blank" rel="noopener noreferrer" style="display:block;color:#087f91;margin:12px 0;overflow-wrap:anywhere">🔗 Open Task Link</a>`
+     : ""
+    }
 
     <textarea class="proofInput" placeholder="কাজের প্রমাণ / Proof লিখুন"></textarea>
-    <button class="submit-btn">SUBMIT WORK</button>
-    <p class="result"></p>
+
+    <button class="green-btn submitBtn">SUBMIT WORK</button>
+    <p class="muted result"></p>
    </div>
   `;
 
@@ -618,11 +386,10 @@ function renderTasks(){
   startBtn.addEventListener("click",()=>{
    const isOpen=detail.style.display==="block";
    detail.style.display=isOpen?"none":"block";
-   card.classList.toggle("expanded",!isOpen);
-   startBtn.textContent=isOpen?"Start":"Close";
+   startBtn.textContent=isOpen?"START":"CLOSE";
   });
 
-  const submitBtn=card.querySelector(".submit-btn");
+  const submitBtn=card.querySelector(".submitBtn");
 
   submitBtn.addEventListener("click",async()=>{
    const proof=card.querySelector(".proofInput").value.trim();
@@ -719,20 +486,28 @@ async function loadMySubmissions(){
 
   data.forEach(item=>{
    const card=document.createElement("div");
-   card.className="history-card";
+   card.className="task-card";
 
    let statusClass="status-pending";
    if(item.status==="approved")statusClass="status-approved";
    if(item.status==="rejected")statusClass="status-rejected";
 
    card.innerHTML=`
-    <div class="history-id">Submission #${safe(String(item.id).slice(0,8))}</div>
-    <div class="history-status ${statusClass}">
+    <div class="task-meta">
+     Submission #${safe(String(item.id).slice(0,8))}
+    </div>
+
+    <h3 class="${statusClass}" style="margin:9px 0">
      ${safe(String(item.status||"pending").toUpperCase())}
-    </div>
-    <div class="history-date">
-     জমা: ${safe(item.submitted_at?new Date(item.submitted_at).toLocaleString():"")}
-    </div>
+    </h3>
+
+    <p class="muted">
+     জমা: ${safe(
+      item.submitted_at
+      ? new Date(item.submitted_at).toLocaleString()
+      : ""
+     )}
+    </p>
    `;
 
    box.appendChild(card);
@@ -746,27 +521,16 @@ async function loadMySubmissions(){
 
 function setMode(mode){
  selectedMode=mode;
+
  el("quickTab").classList.toggle("active",mode==="quick");
  el("highTab").classList.toggle("active",mode==="high");
+
  renderTasks();
 }
 
-document.querySelectorAll(".filter").forEach(btn=>{
- btn.addEventListener("click",()=>{
-  document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
-  btn.classList.add("active");
-  selectedCategory=btn.dataset.category;
-  renderTasks();
- });
-});
-
-el("searchToggle").addEventListener("click",()=>{
- el("search").classList.toggle("show");
- if(el("search").classList.contains("show"))el("search").focus();
-});
-
 start();
 </script>
+
 </body>
  </html>
- 
+  
